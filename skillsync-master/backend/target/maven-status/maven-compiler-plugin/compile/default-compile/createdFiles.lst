@@ -1,0 +1,4 @@
+com\skillsync\repository\CertificateRepository.class
+com\skillsync\SkillSyncApplication.class
+com\skillsync\model\Certificate.class
+com\skillsync\controller\CertificateController.class

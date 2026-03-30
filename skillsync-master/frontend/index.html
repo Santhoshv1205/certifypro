@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SkillSync – Certificate Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🎓 SkillSync – Certificate Portal</h1>
+
+  <section>
+    <h2>Issue Certificate</h2>
+    <form id="issueForm">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="text" id="course" placeholder="Course" required />
+      <input type="text" id="certificateId" placeholder="Certificate ID" required />
+      <input type="date" id="dateIssued" required />
+      <button type="submit">Issue</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Verify Certificate</h2>
+    <input type="text" id="verifyInput" placeholder="Enter Certificate ID" />
+    <button onclick="verify()">Verify</button>
+    <div id="verifyResult"></div>
+  </section>
+
+  <script>
+    // Handle issuing
+    document.getElementById("issueForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        course: document.getElementById("course").value,
+        certificateId: document.getElementById("certificateId").value,
+        dateIssued: document.getElementById("dateIssued").value
+      };
+
+      fetch("http://localhost:8081/api/certificates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      }).then(res => {
+        if (res.ok) {
+          alert("✅ Certificate Issued");
+          document.getElementById("issueForm").reset();
+        }
+      });
+    });
+
+    // Handle verification
+    function verify() {
+      const certId = document.getElementById("verifyInput").value;
+      fetch(`http://localhost:8081/api/certificates/${certId}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data?.name) {
+            document.getElementById("verifyResult").innerText = `✅ Found: ${data.name} - ${data.course} (Issued on ${data.dateIssued})`;
+          } else {
+            document.getElementById("verifyResult").innerText = "❌ Certificate not found";
+          }
+        });
+    }
+  </script>
+</body>
+</html>
